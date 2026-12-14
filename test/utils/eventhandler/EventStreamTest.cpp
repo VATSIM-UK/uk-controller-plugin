@@ -46,9 +46,9 @@ namespace UKControllerPluginUtilsTest::EventHandler {
 
     TEST_F(EventStreamTest, ItProcessesAnEventOnTheEuroscopeThread)
     {
-        EXPECT_CALL(*mockProcessor, OnEvent(testing::_))
-            .Times(1)
-            .WillOnce(testing::Invoke([](const std::function<void()>& event) { event(); }));
+        EXPECT_CALL(*mockProcessor, OnEvent(testing::_)).Times(1).WillOnce([](const std::function<void()>& event) {
+            event();
+        });
 
         const auto handler = std::make_shared<MockHandler>();
         stream.AddHandler(handler, UKControllerPluginUtils::EventHandler::EventHandlerFlags::EuroscopeThread);

@@ -33,11 +33,11 @@ namespace UKControllerPluginTest::Api {
         EXPECT_CALL(mockWindows, OpenMessageBox(testing::_, testing::_, MB_OK)).Times(1);
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = true;
-            }));
+            });
 
         EXPECT_TRUE(UKControllerPlugin::Api::LocateConfig(dialogManager, mockWindows, settingsProvider));
     }
@@ -48,11 +48,11 @@ namespace UKControllerPluginTest::Api {
         EXPECT_CALL(mockWindows, OpenMessageBox(testing::_, testing::_, MB_OK)).Times(1);
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = false;
-            }));
+            });
 
         EXPECT_FALSE(UKControllerPlugin::Api::LocateConfig(dialogManager, mockWindows, settingsProvider));
     }

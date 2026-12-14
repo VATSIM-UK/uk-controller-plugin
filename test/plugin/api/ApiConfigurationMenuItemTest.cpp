@@ -43,11 +43,11 @@ namespace UKControllerPluginTest::Api {
     {
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = false;
-            }));
+            });
 
         this->ExpectNoApiRequests();
 
@@ -58,11 +58,11 @@ namespace UKControllerPluginTest::Api {
     {
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = true;
-            }));
+            });
 
         this->ExpectApiRequest()->Get().To("authorise").WithoutBody().WillReturnOk();
         EXPECT_CALL(
@@ -78,11 +78,11 @@ namespace UKControllerPluginTest::Api {
     {
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = true;
-            }));
+            });
 
         this->ExpectApiRequest()->Get().To("authorise").WithoutBody().WillReturnForbidden();
 
@@ -99,11 +99,11 @@ namespace UKControllerPluginTest::Api {
     {
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = true;
-            }));
+            });
 
         this->ExpectApiRequest()->Get().To("authorise").WithoutBody().WillReturnServerError();
         EXPECT_CALL(this->mockWindows, OpenMessageBox(testing::_, testing::StrEq(L"Server Error"), testing::_))
