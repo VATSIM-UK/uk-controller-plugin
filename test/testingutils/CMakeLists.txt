@@ -116,7 +116,7 @@ if(MSVC)
         /WX;
         ${DEFAULT_CXX_DEBUG_INFORMATION_FORMAT};
         ${DEFAULT_CXX_EXCEPTION_HANDLING};
-        /Y-
+        $<$<NOT:$<BOOL:${CMAKE_DISABLE_PRECOMPILE_HEADERS}>>:/Y->
     )
     target_link_options(${PROJECT_NAME} PRIVATE
         $<$<CONFIG:Release>:
