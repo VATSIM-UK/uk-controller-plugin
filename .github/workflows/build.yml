@@ -28,22 +28,11 @@ jobs:
           choco install vcredist2010 --x86 --yes
 
       - name: Set up Visual Studio Shell
-        uses: egor-tensin/vs-shell@v2
+        # Pin VS 2022: VS 2026's STL requires Clang 22, but the runner provides Clang 20.
+        uses: ilammy/msvc-dev-cmd@v1.13.0
         with:
           arch: x86
-
-      - name: Install LLVM and Clang
-        uses: KyleMayes/install-llvm-action@v2.0.9
-        with:
-          version: "23.1.7"
-          force-url: "https://github.com/llvm/llvm-project/releases/download/llvmorg-23.1.7/clang+llvm-23.1.7-x86_64-pc-windows-msvc.tar.xz"
-          directory: ${{ runner.temp }}/llvm
-
-      - name: Add LLVM to PATH
-        shell: pwsh
-        run: |
-          $bin = Get-ChildItem "$env:LLVM_PATH" -Recurse -Filter clang-cl.exe | Select-Object -First 1 -ExpandProperty DirectoryName
-          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+          vsversion: "2022"
 
       - name: Check Clang Version
         run: clang-cl --version
