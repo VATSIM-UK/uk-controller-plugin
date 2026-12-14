@@ -32,6 +32,17 @@ jobs:
         with:
           arch: x86
 
+      - name: Install LLVM and Clang
+        shell: pwsh
+        run: |
+          $llvmVersion = "23.1.7"
+          $archive = "$env:RUNNER_TEMP\llvm.tar.xz"
+          curl.exe -sSL -o $archive "https://github.com/llvm/llvm-project/releases/download/llvmorg-$llvmVersion/clang+llvm-$llvmVersion-x86_64-pc-windows-msvc.tar.xz"
+          New-Item -ItemType Directory -Force "$env:RUNNER_TEMP\llvm" | Out-Null
+          tar.exe -xf $archive -C "$env:RUNNER_TEMP\llvm"
+          $bin = Get-ChildItem "$env:RUNNER_TEMP\llvm" -Recurse -Filter clang-cl.exe | Select-Object -First 1 -ExpandProperty DirectoryName
+          $bin | Out-File -FilePath $env:GITHUB_PATH -Encoding utf8 -Append
+
       - name: Check Clang Version
         run: clang-cl --version
 
