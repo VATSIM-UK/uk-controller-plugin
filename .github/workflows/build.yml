@@ -83,7 +83,7 @@ jobs:
       - name: Setup Yarn
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
 
       - name: Get Yarn Cache Directory
         id: yarn-cache-dir-path
@@ -212,7 +212,7 @@ jobs:
       - name: Setup Yarn
         uses: actions/setup-node@v7
         with:
-          node-version: "24"
+          node-version: "26"
 
       - name: Get Yarn Cache Directory
         id: yarn-cache-dir-path
