@@ -260,6 +260,18 @@ function(source_file_compile_options SOURCE_FILE)
 endfunction()
 
 ################################################################################
+# Precompile a target's header, or force-include it when PCH is disabled so
+# sccache can cache compilations.
+################################################################################
+function(ukcp_target_precompile_headers TARGET HEADER)
+    if(CMAKE_DISABLE_PRECOMPILE_HEADERS)
+        target_compile_options(${TARGET} PRIVATE "/FI${CMAKE_CURRENT_SOURCE_DIR}/${HEADER}")
+    else()
+        target_precompile_headers(${TARGET} PRIVATE "${HEADER}")
+    endif()
+endfunction()
+
+################################################################################
 # Default properties of visual studio projects
 ################################################################################
 set(DEFAULT_CXX_PROPS "${CMAKE_CURRENT_LIST_DIR}/DefaultCXX.cmake")

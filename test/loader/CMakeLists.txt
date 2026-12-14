@@ -20,7 +20,7 @@ add_executable(${PROJECT_NAME} ${ALL_FILES})
 set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "-m32" LINK_FLAGS "-m32")
 add_test(NAME ${PROJECT_NAME} COMMAND ${PROJECT_NAME})
 
-target_precompile_headers(${PROJECT_NAME} PRIVATE "pch/pch.h")
+ukcp_target_precompile_headers(${PROJECT_NAME} "pch/pch.h")
 
 use_props(${PROJECT_NAME} "${CMAKE_CONFIGURATION_TYPES}" "${DEFAULT_CXX_PROPS}")
 set_target_properties(${PROJECT_NAME} PROPERTIES
