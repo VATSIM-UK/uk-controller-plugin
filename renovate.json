@@ -1,0 +1,76 @@
+{
+	"$schema": "https://docs.renovatebot.com/renovate-schema.json",
+	"extends": [
+		"config:recommended",
+		":semanticCommitTypeAll(build)",
+		":approveMajorUpdates",
+		":enableVulnerabilityAlerts",
+		":configMigration",
+		"abandonments:recommended",
+		"helpers:pinGitHubActionDigestsToSemver"
+	],
+	"enabledManagers": ["npm", "github-actions", "dockerfile", "devcontainer", "git-submodules"],
+	"minimumReleaseAge": "3 days",
+	"timezone": "Europe/London",
+	"rangeStrategy": "bump",
+	"platformAutomerge": true,
+	"reviewers": ["kristiankunc"],
+	"osvVulnerabilityAlerts": true,
+	"dependencyDashboard": {
+		"osvVulnerabilitySummary": "unresolved"
+	},
+	"lockFileMaintenance": {
+		"enabled": true,
+		"extends": ["schedule:weekly"]
+	},
+	"packageRules": [
+		{
+			"description": "No age wait for pins, replacements and timestamp-less updates",
+			"matchUpdateTypes": ["pin", "pinDigest", "digest", "replacement", "bump", "lockfileUpdate", "rollback"],
+			"minimumReleaseAge": null
+		},
+		{
+			"automerge": true,
+			"extends": ["schedule:weekly"],
+			"groupName": "patch dependencies",
+			"matchUpdateTypes": ["patch"]
+		},
+		{
+			"description": "npm minors: one weekly PR, manual merge",
+			"extends": ["schedule:weekly"],
+			"groupName": "minor dependencies",
+			"matchManagers": ["npm"],
+			"matchUpdateTypes": ["minor"]
+		},
+		{
+			"automerge": false,
+			"description": "GitHub Actions non-major: one weekly PR, manual merge",
+			"extends": ["schedule:weekly"],
+			"groupName": "github actions",
+			"matchManagers": ["github-actions"],
+			"matchUpdateTypes": ["minor", "patch", "digest"]
+		},
+		{
+			"automerge": false,
+			"description": "Docker images: one PR, manual merge",
+			"groupName": "docker images",
+			"matchManagers": ["dockerfile", "devcontainer"]
+		},
+		{
+			"automerge": false,
+			"description": "Third-party git submodules: one PR, manual merge",
+			"groupName": "git submodules",
+			"matchManagers": ["git-submodules"]
+		},
+		{
+			"matchDepTypes": ["dependencies"],
+			"matchManagers": ["npm"],
+			"semanticCommitScope": "deps"
+		},
+		{
+			"matchDepTypes": ["devDependencies"],
+			"matchManagers": ["npm"],
+			"semanticCommitScope": "deps-dev"
+		}
+	]
+}
