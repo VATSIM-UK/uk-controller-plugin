@@ -99,6 +99,9 @@ add_subdirectory(third_party/ecfmp/src)
 
 # Suppress deprecated-literal-operator warning for ECFMP (uses nlohmann json)
 target_compile_options(ecfmp_sdk PRIVATE -Wno-deprecated-literal-operator)
+if(CMAKE_DISABLE_PRECOMPILE_HEADERS)
+    target_compile_options(ecfmp_sdk PRIVATE "/FI${CMAKE_SOURCE_DIR}/third_party/ecfmp/src/pch.h")
+endif()
 
 add_subdirectory(src/loader)
 add_subdirectory(src/plugin)
