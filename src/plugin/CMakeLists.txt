@@ -1154,8 +1154,10 @@ if(MSVC)
         ${DEFAULT_CXX_EXCEPTION_HANDLING}
         -Wno-unused-parameter # Lots of interfaces don't use everything
         -Wno-missing-field-initializers # Windows has loads of this sadly
-        -ftime-trace
     )
+    if(NOT UKCP_OPTIMIZE_BUILD)
+        target_compile_options(${PROJECT_NAME} PRIVATE -ftime-trace)
+    endif()
     target_link_options(${PROJECT_NAME} PRIVATE
         $<$<CONFIG:Debug>:
             /DEBUG:GHASH;
