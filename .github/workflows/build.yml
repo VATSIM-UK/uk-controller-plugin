@@ -47,7 +47,7 @@ jobs:
         run: clang-cl --version
 
       - name: Setup Ninja
-        uses: seanmiddleditch/gha-setup-ninja@master
+        uses: seanmiddleditch/gha-setup-ninja@7e868db0f3406270dd46e1dac26c65f621456723 # master
 
       # cURL
       - name: Cache cURL
@@ -134,7 +134,7 @@ jobs:
       # Do Srclinting
       - name: Get Changed Files (Src)
         id: changed-files-src
-        uses: Ana06/get-changed-files@v2.3.0
+        uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c # v2.3.0
         with:
           filter: |
             src/**/*.cpp
@@ -182,7 +182,7 @@ jobs:
 
       - name: Get All Changed Files
         id: changed-files
-        uses: Ana06/get-changed-files@v2.3.0
+        uses: Ana06/get-changed-files@25f79e676e7ea1868813e21465014798211fad8c # v2.3.0
         with:
           filter: |
             src/**/*.cpp
