@@ -93,7 +93,7 @@ include(CMake/GlobalSettingsInclude.cmake OPTIONAL)
 set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 
 if(CMAKE_DISABLE_PRECOMPILE_HEADERS)
-    add_compile_options(-Wno-microsoft-include)
+    add_compile_options(-Wno-microsoft)
 endif()
 
 ################################################################################
