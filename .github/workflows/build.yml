@@ -28,9 +28,11 @@ jobs:
           choco install vcredist2010 --x86 --yes
 
       - name: Set up Visual Studio Shell
-        uses: egor-tensin/vs-shell@v2
+        # Pin VS 2022: VS 2026's STL requires Clang 22, but the runner provides Clang 20.
+        uses: ilammy/msvc-dev-cmd@v1.13.0
         with:
           arch: x86
+          vsversion: "2022"
 
       - name: Check Clang Version
         run: clang-cl --version
