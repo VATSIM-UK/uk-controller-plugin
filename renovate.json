@@ -10,6 +10,9 @@
 		"helpers:pinGitHubActionDigestsToSemver"
 	],
 	"enabledManagers": ["npm", "github-actions", "dockerfile", "devcontainer", "git-submodules"],
+	"git-submodules": {
+		"enabled": true
+	},
 	"minimumReleaseAge": "3 days",
 	"timezone": "Europe/London",
 	"rangeStrategy": "bump",
