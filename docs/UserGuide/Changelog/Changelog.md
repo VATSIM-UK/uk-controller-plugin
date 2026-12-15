@@ -1,5 +1,15 @@
 # UK Controller Plugin Changelog
 
+## [5.19.2](https://github.com/[secure]/[secure]/compare/5.19.1...5.19.2) (2026-12-15)
+
+### Bug Fixes
+
+* **build:** support cpp-httplib and googletest updates ([bae3852](https://github.com/[secure]/[secure]/commit/bae3852a3b12a284b6276fe42c69bedc411e34e7))
+
+### Reverts
+
+* restore googletest submodule pointer ([45c1329](https://github.com/[secure]/[secure]/commit/45c13293146ea55364d05c59e4f876e0ba5cd8c5))
+
 ## [5.19.1](https://github.com/VATSIM-UK/uk-controller-plugin/compare/5.19.0...5.19.1) (2026-05-28)
 
 
