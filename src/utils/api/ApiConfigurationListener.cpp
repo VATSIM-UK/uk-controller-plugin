@@ -30,7 +30,7 @@ namespace UKControllerPluginUtils::Api {
 
         // Setup our route
         server->Get("/", [](const httplib::Request& request, httplib::Response& response) {
-            if (!request.params.contains("key") || request.params.find("key")->second.empty()) {
+            if (request.params.find("key") == request.params.end() || request.params.find("key")->second.empty()) {
                 response.set_content("Invalid request.", "text/plain");
                 response.status = 400;
                 LogWarning("Received invalid API key");

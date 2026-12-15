@@ -49,11 +49,11 @@ namespace UKControllerPluginTest::Api {
 
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = true;
-            }));
+            });
 
         EXPECT_CALL(windows, OpenMessageBox(testing::_, testing::StrEq(L"UKCP API Config Not Updated"), testing::_))
             .Times(0);
@@ -96,11 +96,11 @@ namespace UKControllerPluginTest::Api {
 
         EXPECT_CALL(dialogProvider, OpenDialog(this->dialogDataRequest, testing::_))
             .Times(1)
-            .WillOnce(testing::Invoke([](auto dialog, auto arg) {
+            .WillOnce([](auto dialog, auto arg) {
                 bool* dataReceived = reinterpret_cast<bool*>(
                     reinterpret_cast<const UKControllerPlugin::Dialog::DialogCallArgument*>(arg)->contextArgument);
                 *dataReceived = false;
-            }));
+            });
 
         this->ExpectApiRequest()->Get().To("authorise").WithoutBody().WillReturnForbidden();
 
