@@ -34,6 +34,7 @@ namespace UKControllerPlugin {
                 bool confirm) = 0;
             virtual std::shared_ptr<EuroScopeCControllerInterface> GetUserControllerObject(void) const = 0;
             virtual int GetEuroscopeConnectionStatus(void) const = 0;
+            virtual auto GetTransitionAltitude() -> int = 0;
             virtual double GetDistanceFromUserVisibilityCentre(EuroScopePlugIn::CPosition position) const = 0;
             virtual std::shared_ptr<EuroScopeCFlightPlanInterface>
             GetFlightplanForCallsign(std::string callsign) const = 0;

@@ -684,6 +684,16 @@ set(src__ownership
     ownership/AirfieldServiceProviderCollection.cpp ownership/AirfieldServiceProviderCollection.h)
 source_group("src\\ownership" FILES ${src__ownership})
 
+set(src__pdc
+        pdc/PdcBootstrapProvider.cpp pdc/PdcBootstrapProvider.h
+        pdc/PdcClearanceDialog.cpp pdc/PdcClearanceDialog.h
+        pdc/PdcEventHandler.cpp pdc/PdcEventHandler.h
+        pdc/PdcMenu.cpp pdc/PdcMenu.h
+        pdc/PdcRequest.cpp pdc/PdcRequest.h
+        pdc/PdcRequestCollection.cpp pdc/PdcRequestCollection.h
+        pdc/PdcStatusTagItem.cpp pdc/PdcStatusTagItem.h)
+source_group("src\\pdc" FILES ${src__pdc})
+
 set(src__plugin
     "plugin/ForceUpdate.cpp"
     "plugin/ForceUpdate.h"
@@ -1026,6 +1036,7 @@ set(ALL_FILES
     ${src__oceanic}
     ${src__offblock}
     ${src__ownership}
+    ${src__pdc}
     ${src__plugin}
     ${src__prenote}
     ${src__push}

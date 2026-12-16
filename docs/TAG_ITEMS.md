@@ -33,3 +33,4 @@
 131 - Relevant ECFMP Flow Measures
 132 - Glideslope Deviation
 133 - Stand Assignment Source
+134 - PDC Status

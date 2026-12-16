@@ -253,6 +253,11 @@ namespace UKControllerPlugin {
         return this->GetConnectionType();
     }
 
+    auto UKPlugin::GetTransitionAltitude() -> int
+    {
+        return CPlugIn::GetTransitionAltitude();
+    }
+
     /*
         Return the controller object related to the user that is logged in.
     */
