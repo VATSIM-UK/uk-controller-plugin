@@ -1,5 +1,11 @@
 # UK Controller Plugin Changelog
 
+## [5.19.3](https://github.com/[secure]/[secure]/compare/5.19.2...5.19.3) (2026-12-16)
+
+### Bug Fixes
+
+* update version script to semantic release 26 ([523e125](https://github.com/[secure]/[secure]/commit/523e1254c3ddabd57a7f2f430f86ea83ca9b3dd1))
+
 ## [5.19.2](https://github.com/[secure]/[secure]/compare/5.19.1...5.19.2) (2026-12-15)
 
 ### Bug Fixes
