@@ -2,7 +2,7 @@ FROM ubuntu:26.04
 
 ARG CURL_VERSION=7.76.1
 ARG LLVM_VERSION=18
-ARG XWIN_VERSION=0.8.0
+ARG XWIN_VERSION=0.10.0
 ARG XWIN_TRIPLE=x86_64-unknown-linux-musl
 ARG WINDOWS_CRT_VERSION=14.29.16.11
 # Old known working = 10.0.20348
@@ -50,6 +50,7 @@ RUN <<-EOF
 	mkdir /opt/xwin/bin
 	cd /opt/xwin/bin
 
+	sed -i '1i #include <ctype.h>' /tmp/insensitive.c
 	cc -O0 -std=c2x -fPIC -shared -o libinsensitive.so /tmp/insensitive.c
 
 	<<-EOF2 cat > cc
