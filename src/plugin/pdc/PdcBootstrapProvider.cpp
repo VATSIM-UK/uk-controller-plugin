@@ -23,14 +23,16 @@ namespace UKControllerPlugin::Pdc {
         const auto menuCallbackId = container.pluginFunctionHandlers->ReserveNextDynamicFunctionId();
         const auto menu = std::make_shared<PdcMenu>(
             requests, *container.plugin, *container.dialogManager, *container.airfieldOwnership, menuCallbackId);
-        container.pluginFunctionHandlers->RegisterFunctionCall(Tag::TagFunction{
-            MENU_TAG_FUNCTION_ID,
-            "Open PDC Menu",
-            [menu](const auto& flightplan, const auto&, auto, const auto& mousePos) {
-                menu->DisplayMenu(flightplan, mousePos);
-            }});
-        container.pluginFunctionHandlers->RegisterFunctionCall(Euroscope::CallbackFunction{
-            menuCallbackId, "PDC Action", [menu](int, std::string action, RECT) { menu->ActionSelected(action); }});
+        container.pluginFunctionHandlers->RegisterFunctionCall(
+            Tag::TagFunction{
+                MENU_TAG_FUNCTION_ID,
+                "Open PDC Menu",
+                [menu](const auto& flightplan, const auto&, auto, const auto& mousePos) {
+                    menu->DisplayMenu(flightplan, mousePos);
+                }});
+        container.pluginFunctionHandlers->RegisterFunctionCall(
+            Euroscope::CallbackFunction{
+                menuCallbackId, "PDC Action", [menu](int, std::string action, RECT) { menu->ActionSelected(action); }});
 
         const auto dialog = std::make_shared<PdcClearanceDialog>(menu);
         container.dialogManager->AddDialog(

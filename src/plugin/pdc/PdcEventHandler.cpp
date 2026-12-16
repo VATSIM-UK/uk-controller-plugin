@@ -51,11 +51,12 @@ namespace UKControllerPlugin::Pdc {
             return;
         }
 
-        this->requests->Add(std::make_shared<PdcRequest>(
-            data.at("id").get<int>(),
-            data.at("callsign").get<std::string>(),
-            data.at("airfield").get<std::string>(),
-            data.at("status").get<std::string>()));
+        this->requests->Add(
+            std::make_shared<PdcRequest>(
+                data.at("id").get<int>(),
+                data.at("callsign").get<std::string>(),
+                data.at("airfield").get<std::string>(),
+                data.at("status").get<std::string>()));
     }
 
     auto PdcEventHandler::RequestValid(const nlohmann::json& data) -> bool
