@@ -438,6 +438,14 @@ set(test__ownership
      ownership/AirfieldServiceProviderCollectionTest.cpp)
 source_group("test\\ownership" FILES ${test__ownership})
 
+set(test__pdc
+        pdc/PdcBootstrapProviderTest.cpp
+        pdc/PdcEventHandlerTest.cpp
+        pdc/PdcMenuTest.cpp
+        pdc/PdcRequestCollectionTest.cpp
+        pdc/PdcStatusTagItemTest.cpp)
+source_group("test\\pdc" FILES ${test__pdc})
+
 set(test__plugin
     "plugin/ForceUpdateTest.cpp"
     "plugin/FunctionCallEventHandlerTest.cpp"
@@ -661,6 +669,7 @@ set(ALL_FILES
     ${test__oceanic}
     ${test__offblock}
     ${test__ownership}
+    ${test__pdc}
     ${test__plugin}
     ${test__prenote}
     ${test__push}

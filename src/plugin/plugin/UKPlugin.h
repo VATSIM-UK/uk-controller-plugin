@@ -85,6 +85,7 @@ namespace UKControllerPlugin {
             bool confirm) override;
         auto GetDistanceFromUserVisibilityCentre(EuroScopePlugIn::CPosition position) const -> double override;
         auto GetEuroscopeConnectionStatus() const -> int override;
+        auto GetTransitionAltitude() -> int override;
         auto GetUserControllerObject() const -> std::shared_ptr<Euroscope::EuroScopeCControllerInterface> override;
         auto GetFlightplanForCallsign(std::string callsign) const
             -> std::shared_ptr<Euroscope::EuroScopeCFlightPlanInterface> override;

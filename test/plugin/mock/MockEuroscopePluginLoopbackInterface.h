@@ -20,6 +20,7 @@ namespace UKControllerPluginTest {
 
             MOCK_METHOD1(AddItemToPopupList, void(const UKControllerPlugin::Plugin::PopupMenuItem item));
             MOCK_CONST_METHOD0(GetEuroscopeConnectionStatus, int(void));
+            MOCK_METHOD0(GetTransitionAltitude, int(void));
             MOCK_CONST_METHOD1(GetDistanceFromUserVisibilityCentre, double(EuroScopePlugIn::CPosition position));
             MOCK_CONST_METHOD0(
                 GetUserControllerObject,

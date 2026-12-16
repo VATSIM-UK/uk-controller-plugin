@@ -24,3 +24,4 @@
 9021 - Acknowledge Missed Approach
 9022 - Open Squawk Assignment Menu
 9023 - Display Relevant ECFMP Flow Measures
+9024 - Open PDC Menu

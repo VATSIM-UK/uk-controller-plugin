@@ -31,6 +31,7 @@
 #define IDD_DEPARTURE_RELEASE_REJECT    141
 #define IDD_API_KEY_REPLACE             143
 #define IDD_FLOW_MEASURE_LIST           145
+#define IDD_PDC_CLEARANCE               147
 #define IDC_CHECK_DEGRADING             1001
 #define IDC_CHECK_FADING                1002
 #define IDC_CHECK_AA                    1003
@@ -207,14 +208,24 @@
 #define IDC_API_KEY_STATIC              1144
 #define IDC_                            1145
 #define IDC_RELEASE_CHAT_MESSAGE        1145
+#define IDC_PDC_CALLSIGN                1146
+#define IDC_PDC_DESTINATION             1147
+#define IDC_PDC_RUNWAY                  1148
+#define IDC_PDC_SID                     1149
+#define IDC_PDC_INITIAL_ALTITUDE        1150
+#define IDC_PDC_SQUAWK                  1151
+#define IDC_PDC_FREQUENCY               1152
+#define IDC_PDC_REMARKS                 1153
+#define IDC_PDC_ROUTE                   1154
+#define IDC_PDC_AIRCRAFT_TYPE           1155
 
 // Next default values for new objects
 // 
 #ifdef APSTUDIO_INVOKED
 #ifndef APSTUDIO_READONLY_SYMBOLS
-#define _APS_NEXT_RESOURCE_VALUE        147
+#define _APS_NEXT_RESOURCE_VALUE        149
 #define _APS_NEXT_COMMAND_VALUE         40001
-#define _APS_NEXT_CONTROL_VALUE         1146
+#define _APS_NEXT_CONTROL_VALUE         1156
 #define _APS_NEXT_SYMED_VALUE           101
 #endif
 #endif
