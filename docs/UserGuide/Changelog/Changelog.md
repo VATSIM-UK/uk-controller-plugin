@@ -1,5 +1,11 @@
 # UK Controller Plugin Changelog
 
+# [5.20.0-beta.1](https://github.com/[secure]/[secure]/compare/5.19.3...5.20.0-beta.1) (2026-12-16)
+
+### Features
+
+* server-side PDC PoC ([746be75](https://github.com/[secure]/[secure]/commit/746be75f98e7010e22b58a7cd527807df0f261d5))
+
 ## [5.19.3](https://github.com/[secure]/[secure]/compare/5.19.2...5.19.3) (2026-12-16)
 
 ### Bug Fixes
