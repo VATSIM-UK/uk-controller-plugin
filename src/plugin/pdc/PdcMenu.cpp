@@ -9,6 +9,7 @@
 #include "euroscope/EuroscopePluginLoopbackInterface.h"
 #include "ownership/AirfieldServiceProviderCollection.h"
 #include "plugin/PopupMenuItem.h"
+#include "task/RunAsyncTask.h"
 
 namespace UKControllerPlugin::Pdc {
     PdcMenu::PdcMenu(
@@ -112,8 +113,11 @@ namespace UKControllerPlugin::Pdc {
     {
         const auto request = this->RequestForLastCallsign();
         const auto uri = "pdc/" + std::to_string(request->Id()) + "/" + action;
-        ApiRequest().Post(uri, body).Catch([uri](const UKControllerPluginUtils::Api::ApiRequestException& exception) {
-            LogError("Failed to perform PDC action " + uri + ": " + exception.what());
+        Async([uri, body]() {
+            ApiRequest().Post(uri, body).Catch(
+                [uri](const UKControllerPluginUtils::Api::ApiRequestException& exception) {
+                    LogError("Failed to perform PDC action " + uri + ": " + exception.what());
+                });
         });
     }
 
