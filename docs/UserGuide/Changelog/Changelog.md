@@ -1,5 +1,11 @@
 # UK Controller Plugin Changelog
 
+# [5.20.0-beta.2](https://github.com/[secure]/[secure]/compare/5.20.0-beta.1...5.20.0-beta.2) (2026-12-20)
+
+### Bug Fixes
+
+* make PDC non blocking + update UI ([b1924ce](https://github.com/[secure]/[secure]/commit/b1924ce748d41da02f806a64d4feba82eb95455c))
+
 # [5.20.0-beta.1](https://github.com/[secure]/[secure]/compare/5.19.3...5.20.0-beta.1) (2026-12-16)
 
 ### Features
