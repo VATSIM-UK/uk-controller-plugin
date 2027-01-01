@@ -18,6 +18,7 @@ namespace UKControllerPluginTest::Pdc {
             container.pushEventProcessors = std::make_shared<UKControllerPlugin::Push::PushEventProcessorCollection>();
             container.airfieldOwnership =
                 std::make_shared<UKControllerPlugin::Ownership::AirfieldServiceProviderCollection>();
+            container.windows = std::make_unique<testing::NiceMock<Windows::MockWinApi>>();
         }
 
         testing::NiceMock<Dialog::MockDialogProvider> mockDialogProvider;

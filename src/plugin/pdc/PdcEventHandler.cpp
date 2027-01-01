@@ -2,11 +2,17 @@
 #include "PdcRequest.h"
 #include "PdcRequestCollection.h"
 #include "api/ApiRequestFactory.h"
+#include "ownership/AirfieldServiceProviderCollection.h"
+#include "windows/WinApiInterface.h"
 
 using UKControllerPlugin::Push::PushEventSubscription;
 
 namespace UKControllerPlugin::Pdc {
-    PdcEventHandler::PdcEventHandler(std::shared_ptr<PdcRequestCollection> requests) : requests(std::move(requests))
+    PdcEventHandler::PdcEventHandler(
+        std::shared_ptr<PdcRequestCollection> requests,
+        const Ownership::AirfieldServiceProviderCollection& airfieldServiceProviders,
+        Windows::WinApiInterface& winApi)
+        : requests(std::move(requests)), airfieldServiceProviders(airfieldServiceProviders), winApi(winApi)
     {
     }
 
@@ -14,6 +20,9 @@ namespace UKControllerPlugin::Pdc {
     {
         if (message.event == "pdc.requested" || message.event == "pdc.updated") {
             this->ProcessRequest(message.data);
+            if (message.event == "pdc.requested") {
+                this->PlayRequestedSound(message.data);
+            }
         } else if (message.event == "pdc.closed") {
             if (!RequestValid(message.data)) {
                 LogWarning("Invalid PDC closed event " + message.data.dump());
@@ -42,6 +51,16 @@ namespace UKControllerPlugin::Pdc {
                 this->ProcessRequest(item);
             }
         });
+    }
+
+    void PdcEventHandler::PlayRequestedSound(const nlohmann::json& data) const
+    {
+        if (!RequestValid(data) ||
+            !this->airfieldServiceProviders.DeliveryControlProvidedByUser(data.at("airfield").get<std::string>())) {
+            return;
+        }
+
+        this->winApi.PlayWave(MAKEINTRESOURCE(WAVE_NEW_PDC)); // NOLINT
     }
 
     void PdcEventHandler::ProcessRequest(const nlohmann::json& data) const

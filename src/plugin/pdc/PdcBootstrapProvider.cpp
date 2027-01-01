@@ -17,7 +17,8 @@ namespace UKControllerPlugin::Pdc {
     void PdcBootstrapProvider::BootstrapPlugin(Bootstrap::PersistenceContainer& container)
     {
         const auto requests = std::make_shared<PdcRequestCollection>();
-        container.pushEventProcessors->AddProcessor(std::make_shared<PdcEventHandler>(requests));
+        container.pushEventProcessors->AddProcessor(
+            std::make_shared<PdcEventHandler>(requests, *container.airfieldOwnership, *container.windows));
         container.tagHandler->RegisterTagItem(STATUS_TAG_ITEM_ID, std::make_shared<PdcStatusTagItem>(requests));
 
         const auto menuCallbackId = container.pluginFunctionHandlers->ReserveNextDynamicFunctionId();

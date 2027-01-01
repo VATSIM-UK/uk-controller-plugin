@@ -60,6 +60,8 @@ WAVE_NEW_PRENOTE        WAVE                    "sound/new_prenote.wav"
 
 WAVE_MISSED_APPROACH    WAVE                    "sound/missedapproach.wav"
 
+WAVE_NEW_PDC            WAVE                    "sound/new_pdc.wav"
+
 
 /////////////////////////////////////////////////////////////////////////////
 //

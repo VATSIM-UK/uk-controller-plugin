@@ -1,9 +1,18 @@
+#include "controller/ActiveCallsign.h"
+#include "controller/ControllerPosition.h"
+#include "ownership/AirfieldServiceProviderCollection.h"
+#include "ownership/ServiceProvision.h"
 #include "pdc/PdcEventHandler.h"
 #include "pdc/PdcRequest.h"
 #include "pdc/PdcRequestCollection.h"
 #include "push/PushEvent.h"
 #include "push/PushEventSubscription.h"
 
+using UKControllerPlugin::Controller::ActiveCallsign;
+using UKControllerPlugin::Controller::ControllerPosition;
+using UKControllerPlugin::Ownership::AirfieldServiceProviderCollection;
+using UKControllerPlugin::Ownership::ServiceProvision;
+using UKControllerPlugin::Ownership::ServiceType;
 using UKControllerPlugin::Pdc::PdcEventHandler;
 using UKControllerPlugin::Pdc::PdcRequest;
 using UKControllerPlugin::Pdc::PdcRequestCollection;
@@ -14,8 +23,18 @@ namespace UKControllerPluginTest::Pdc {
     class PdcEventHandlerTest : public ApiTestCase
     {
         public:
-        PdcEventHandlerTest() : requests(std::make_shared<PdcRequestCollection>()), handler(requests)
+        PdcEventHandlerTest()
+            : position(1, "EGLL_DEL", 121.975, {}, true, true), requests(std::make_shared<PdcRequestCollection>()),
+              handler(requests, providers, mockWindows)
         {
+        }
+
+        void SetDeliveryProvider(bool isUser)
+        {
+            providers.SetProvidersForAirfield(
+                "EGLL",
+                {std::make_shared<ServiceProvision>(
+                    ServiceType::Delivery, std::make_shared<ActiveCallsign>("EGLL_DEL", "Test", position, isUser))});
         }
 
         [[nodiscard]] static auto MakeRequestData(const nlohmann::json& overridingData = nlohmann::json::object())
@@ -31,6 +50,9 @@ namespace UKControllerPluginTest::Pdc {
             return {event, "private-pdc-requests", data, data.dump()};
         }
 
+        ControllerPosition position;
+        AirfieldServiceProviderCollection providers;
+        testing::NiceMock<Windows::MockWinApi> mockWindows;
         std::shared_ptr<PdcRequestCollection> requests;
         PdcEventHandler handler;
     };
@@ -50,6 +72,38 @@ namespace UKControllerPluginTest::Pdc {
         EXPECT_EQ(1, request->Id());
         EXPECT_EQ("EGLL", request->Airfield());
         EXPECT_EQ(PdcRequest::STATUS_REQUESTED, request->Status());
+    }
+
+    TEST_F(PdcEventHandlerTest, ItPlaysSoundOnRequestIfUserProvidingDelivery)
+    {
+        SetDeliveryProvider(true);
+        EXPECT_CALL(mockWindows, PlayWave(MAKEINTRESOURCE(WAVE_NEW_PDC))).Times(1); // NOLINT
+
+        handler.ProcessPushEvent(MakePushEvent("pdc.requested", MakeRequestData()));
+    }
+
+    TEST_F(PdcEventHandlerTest, ItDoesntPlaySoundOnRequestIfUserNotProvidingDelivery)
+    {
+        SetDeliveryProvider(false);
+        EXPECT_CALL(mockWindows, PlayWave(testing::_)).Times(0);
+
+        handler.ProcessPushEvent(MakePushEvent("pdc.requested", MakeRequestData()));
+    }
+
+    TEST_F(PdcEventHandlerTest, ItDoesntPlaySoundOnUpdate)
+    {
+        SetDeliveryProvider(true);
+        EXPECT_CALL(mockWindows, PlayWave(testing::_)).Times(0);
+
+        handler.ProcessPushEvent(MakePushEvent("pdc.updated", MakeRequestData({{"status", "standby"}})));
+    }
+
+    TEST_F(PdcEventHandlerTest, ItDoesntPlaySoundOnInvalidRequest)
+    {
+        SetDeliveryProvider(true);
+        EXPECT_CALL(mockWindows, PlayWave(testing::_)).Times(0);
+
+        handler.ProcessPushEvent(MakePushEvent("pdc.requested", MakeRequestData({{"id", "1"}})));
     }
 
     TEST_F(PdcEventHandlerTest, ItUpdatesPdcs)
