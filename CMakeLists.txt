@@ -96,6 +96,9 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 # Sub-projects
 ################################################################################
 add_subdirectory(third_party/fmt EXCLUDE_FROM_ALL)
+if(MSVC)
+    target_compile_options(fmt PRIVATE -m32)
+endif()
 add_subdirectory(third_party/ecfmp/src)
 
 # Suppress deprecated-literal-operator warning for ECFMP (uses nlohmann json)
