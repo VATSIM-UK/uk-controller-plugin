@@ -61,9 +61,11 @@
 		},
 		{
 			"automerge": false,
-			"description": "Third-party git submodules: one PR, manual merge",
+			"description": "Third-party git submodules: one monthly PR for new release tags, manual merge",
+			"extends": ["schedule:monthly"],
 			"groupName": "git submodules",
-			"matchManagers": ["git-submodules"]
+			"matchManagers": ["git-submodules"],
+			"minimumReleaseAge": null
 		},
 		{
 			"matchDepTypes": ["dependencies"],
