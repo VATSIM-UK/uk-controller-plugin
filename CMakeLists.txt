@@ -64,7 +64,9 @@ endif()
 add_compile_definitions(
     $<$<CONFIG:Debug>:_DEBUG>
     $<$<CONFIG:Release>:NDEBUG>
+    SPDLOG_FMT_EXTERNAL
 )
+include_directories(SYSTEM "${CMAKE_SOURCE_DIR}/third_party/fmt/include")
 
 ################################################################################
 # Nuget packages function stub.
@@ -93,6 +95,7 @@ set_property(GLOBAL PROPERTY USE_FOLDERS ON)
 ################################################################################
 # Sub-projects
 ################################################################################
+add_subdirectory(third_party/fmt EXCLUDE_FROM_ALL)
 add_subdirectory(third_party/ecfmp/src)
 
 # Suppress deprecated-literal-operator warning for ECFMP (uses nlohmann json)

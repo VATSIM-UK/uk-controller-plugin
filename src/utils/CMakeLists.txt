@@ -215,6 +215,7 @@ set(ALL_FILES
 ################################################################################
 add_library(${PROJECT_NAME} STATIC ${ALL_FILES})
 set_target_properties(${PROJECT_NAME} PROPERTIES COMPILE_FLAGS "-m32" LINK_FLAGS "-m32")
+target_link_libraries(${PROJECT_NAME} PUBLIC fmt::fmt)
 
 target_precompile_headers(${PROJECT_NAME} PRIVATE "pch/pch.h")
 
