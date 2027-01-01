@@ -1,5 +1,12 @@
 # UK Controller Plugin Changelog
 
+# [5.20.0-beta.3](https://github.com/[secure]/[secure]/compare/5.20.0-beta.2...5.20.0-beta.3) (2027-01-01)
+
+### Bug Fixes
+
+* add PDC alert sound ([cc2d929](https://github.com/[secure]/[secure]/commit/cc2d929c60b5f61964c120f60673c7a0117f5147))
+* add pilot request to PDC dialog ([c2ccbe7](https://github.com/[secure]/[secure]/commit/c2ccbe729d6d6ac35a8cdbfc565d5a0428ecdbe6))
+
 # [5.20.0-beta.2](https://github.com/[secure]/[secure]/compare/5.20.0-beta.1...5.20.0-beta.2) (2026-12-20)
 
 ### Bug Fixes
