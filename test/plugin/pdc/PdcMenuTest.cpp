@@ -53,7 +53,7 @@ namespace UKControllerPluginTest::Pdc {
 
         void AddRequest(const std::string& status)
         {
-            requests->Add(std::make_shared<PdcRequest>(1, "BAW123", "EGLL", status));
+            requests->Add(std::make_shared<PdcRequest>(1, "BAW123", "EGLL", status, "REQUEST PREDEP\nCLEARANCE"));
         }
 
         void OpenMenu()
@@ -198,6 +198,7 @@ namespace UKControllerPluginTest::Pdc {
             {"runway", "27R"},
             {"sid", "CPT3J"},
             {"route", "CPT3J CPT UL9 KENET"},
+            {"request_text", "REQUEST PREDEP CLEARANCE"},
             {"initial_altitude", "6000ft"},
             {"squawk", "4721"},
             {"frequency", "121.975"}};

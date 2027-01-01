@@ -1,8 +1,10 @@
 #include "PdcRequest.h"
 
 namespace UKControllerPlugin::Pdc {
-    PdcRequest::PdcRequest(int id, std::string callsign, std::string airfield, std::string status)
-        : id(id), callsign(std::move(callsign)), airfield(std::move(airfield)), status(std::move(status))
+    PdcRequest::PdcRequest(
+        int id, std::string callsign, std::string airfield, std::string status, std::string requestText)
+        : id(id), callsign(std::move(callsign)), airfield(std::move(airfield)), status(std::move(status)),
+          requestText(std::move(requestText))
     {
     }
 
@@ -24,5 +26,10 @@ namespace UKControllerPlugin::Pdc {
     auto PdcRequest::Status() const -> const std::string&
     {
         return this->status;
+    }
+
+    auto PdcRequest::RequestText() const -> const std::string&
+    {
+        return this->requestText;
     }
 } // namespace UKControllerPlugin::Pdc

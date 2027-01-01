@@ -65,6 +65,7 @@ namespace UKControllerPlugin::Pdc {
         SetField(hwnd, IDC_PDC_RUNWAY, clearance, "runway");
         SetField(hwnd, IDC_PDC_SID, clearance, "sid");
         SetField(hwnd, IDC_PDC_ROUTE, clearance, "route");
+        SetField(hwnd, IDC_PDC_REQUEST, clearance, "request_text");
         SetField(hwnd, IDC_PDC_INITIAL_ALTITUDE, clearance, "initial_altitude");
         SetField(hwnd, IDC_PDC_SQUAWK, clearance, "squawk");
         SetField(hwnd, IDC_PDC_FREQUENCY, clearance, "frequency");

@@ -7,11 +7,13 @@ namespace UKControllerPlugin::Pdc {
     class PdcRequest
     {
         public:
-        PdcRequest(int id, std::string callsign, std::string airfield, std::string status);
+        PdcRequest(
+            int id, std::string callsign, std::string airfield, std::string status, std::string requestText = "");
         [[nodiscard]] auto Id() const -> int;
         [[nodiscard]] auto Callsign() const -> const std::string&;
         [[nodiscard]] auto Airfield() const -> const std::string&;
         [[nodiscard]] auto Status() const -> const std::string&;
+        [[nodiscard]] auto RequestText() const -> const std::string&;
 
         inline static const std::string STATUS_REQUESTED = "requested";
         inline static const std::string STATUS_STANDBY = "standby";
@@ -23,5 +25,6 @@ namespace UKControllerPlugin::Pdc {
         std::string callsign;
         std::string airfield;
         std::string status;
+        std::string requestText;
     };
 } // namespace UKControllerPlugin::Pdc

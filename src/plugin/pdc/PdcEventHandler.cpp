@@ -75,7 +75,10 @@ namespace UKControllerPlugin::Pdc {
                 data.at("id").get<int>(),
                 data.at("callsign").get<std::string>(),
                 data.at("airfield").get<std::string>(),
-                data.at("status").get<std::string>()));
+                data.at("status").get<std::string>(),
+                data.contains("request_text") && data.at("request_text").is_string()
+                    ? data.at("request_text").get<std::string>()
+                    : ""));
     }
 
     auto PdcEventHandler::RequestValid(const nlohmann::json& data) -> bool

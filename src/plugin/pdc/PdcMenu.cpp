@@ -60,6 +60,10 @@ namespace UKControllerPlugin::Pdc {
             return nlohmann::json::object();
         }
 
+        const auto request = this->requests->Get(this->lastCallsign);
+        auto requestText = request ? request->RequestText() : "";
+        std::replace(requestText.begin(), requestText.end(), '\n', ' ');
+
         const auto user = this->plugin.GetUserControllerObject();
         return {
             {"callsign", flightplan->GetCallsign()},
@@ -68,6 +72,7 @@ namespace UKControllerPlugin::Pdc {
             {"runway", flightplan->GetDepartureRunway()},
             {"sid", flightplan->GetSidName()},
             {"route", flightplan->GetRawRouteString()},
+            {"request_text", requestText},
             {"initial_altitude", this->FormatClearedAltitude(flightplan->GetClearedAltitude())},
             {"squawk", flightplan->GetAssignedSquawk()},
             {"frequency", user ? std::to_string(user->GetFrequency()).substr(0, 7) : ""},

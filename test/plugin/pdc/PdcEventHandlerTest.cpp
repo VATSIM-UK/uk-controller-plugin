@@ -74,6 +74,24 @@ namespace UKControllerPluginTest::Pdc {
         EXPECT_EQ(PdcRequest::STATUS_REQUESTED, request->Status());
     }
 
+    TEST_F(PdcEventHandlerTest, ItStoresTheRequestText)
+    {
+        handler.ProcessPushEvent(
+            MakePushEvent("pdc.requested", MakeRequestData({{"request_text", "REQUEST PREDEP CLEARANCE"}})));
+
+        EXPECT_EQ("REQUEST PREDEP CLEARANCE", requests->Get("BAW123")->RequestText());
+    }
+
+    TEST_F(PdcEventHandlerTest, ItHandlesMissingRequestText)
+    {
+        handler.ProcessPushEvent(MakePushEvent("pdc.requested", MakeRequestData()));
+        handler.ProcessPushEvent(MakePushEvent(
+            "pdc.requested", MakeRequestData({{"id", 2}, {"callsign", "BAW456"}, {"request_text", nullptr}})));
+
+        EXPECT_EQ("", requests->Get("BAW123")->RequestText());
+        EXPECT_EQ("", requests->Get("BAW456")->RequestText());
+    }
+
     TEST_F(PdcEventHandlerTest, ItPlaysSoundOnRequestIfUserProvidingDelivery)
     {
         SetDeliveryProvider(true);
